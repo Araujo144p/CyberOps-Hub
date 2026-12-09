@@ -6,6 +6,7 @@ import { LoginDto } from './dto/login.dto/login.dto';
 
 import { UseGuards } from '@nestjs/common';
 import { JwtAuthGuard } from './guards/jwt-auth.guard/jwt-auth.guard';
+import { UserRole } from './enums/user-role.enum/user-role.enum';
 
 @Controller('auth')
 export class AuthController {
@@ -23,7 +24,7 @@ export class AuthController {
 
     @Get('me') // usada para recuperar a identidade do usuário usando a sessão autenticada.
     @UseGuards(JwtAuthGuard)
-    async getMe(@Req() request: Request & { user: { userId: string; email: string } }) {
+    async getMe(@Req() request: Request & { user: { userId: string; email: string; role: UserRole } }) {
         return this.authService.getMe(request.user.userId);
     }
     

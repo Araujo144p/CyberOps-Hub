@@ -8,6 +8,7 @@ import { User, UserDocument } from './schemas/user.schema/user.schema';
 import { RegisterDto } from './dto/register.dto/register-user.dto';
 import { LoginDto } from './dto/login.dto/login.dto';
 import { JwtService } from '@nestjs/jwt';
+import { UserRole } from './enums/user-role.enum/user-role.enum';
 
 @Injectable()
 export class AuthService {
@@ -35,6 +36,7 @@ export class AuthService {
         name,
         email,
         passwordHash,
+        role: UserRole.ANALISTA, // Definindo o papel padrão como ANALISTA
       })
 
       return { 
@@ -98,7 +100,8 @@ export class AuthService {
     return {
       id: user._id,
       name: user.name,
-      email: user.email
+      email: user.email,
+      role: user.role
     };
   }
 
