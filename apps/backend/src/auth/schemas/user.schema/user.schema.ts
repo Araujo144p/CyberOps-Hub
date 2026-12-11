@@ -34,6 +34,9 @@ export class User {
     default: UserRole.ANALISTA,
   })
   role!: UserRole;
+
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
