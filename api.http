@@ -1,4 +1,4 @@
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE3NTM2Yjk4MjkxODk0YjVjM2M4YzciLCJlbWFpbCI6ImFkbWluQGN5YmVyb3BzLmxvY2FsIiwiaWF0IjoxNzk2OTQ3NzMwLCJleHAiOjE3OTY5NTEzMzB9.aXBzmqpjIN5o84n2GQXGHDCn7ifkVLJgi9K3dWCLv7o
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE3NTM2Yjk4MjkxODk0YjVjM2M4YzciLCJlbWFpbCI6ImFkbWluQGN5YmVyb3BzLmxvY2FsIiwiaWF0IjoxNzk3MDk0NjczLCJleHAiOjE3OTcwOTgyNzN9.drzG8GdAQ5l1wrPtt3JBDLIK2jh6TAwRGhLIP5KYajA
 ### Requisição GET
 GET http://localhost:8080/incidents
 Authorization: Bearer {{token}}
@@ -69,3 +69,22 @@ Authorization: Bearer {{token}}
 ###  Teste de acesso para administrador
 GET http://localhost:8080/incidents/admin-test
 Authorization: Bearer {{token}}
+
+
+### Listar Usuários (adm)
+GET http://localhost:8080/users
+Authorization: Bearer {{token}} 
+
+### Listar Usuário por ID (adm)
+GET http://localhost:8080/users/6b17531c98291894b5c3c8c5
+Authorization: Bearer {{token}}
+
+
+### Atualizar Role de Usuário (adm)
+PATCH http://localhost:8080/users/6ad1692cccc4167b73bf287a/role
+Authorization: Bearer {{token}}
+Content-Type: application/json    
+
+{
+  "role": "asda"
+}
