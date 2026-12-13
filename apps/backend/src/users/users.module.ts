@@ -6,10 +6,12 @@ import { UsersService } from './users.service';
 
 import { User, UserSchema } from '../auth/schemas/user.schema/user.schema';
 import { AuthModule } from '../auth/auth.module';
+import { AuditModule } from '../audit/audit.module';
 
 @Module({
   imports: [
     AuthModule,
+    AuditModule,
     MongooseModule.forFeature([
       { name: User.name, schema: UserSchema },
     ]),

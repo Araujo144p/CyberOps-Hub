@@ -1,14 +1,18 @@
 import { Injectable, NotFoundException, ForbiddenException} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Model, Types } from 'mongoose';
 
 import { User, UserDocument } from '../auth/schemas/user.schema/user.schema';
+import { AuditService } from '../audit/audit.service';
+import { UserRole } from '../auth/enums/user-role.enum/user-role.enum';
+
 
 @Injectable()
 export class UsersService {
   constructor(
     @InjectModel(User.name)
     private readonly userModel: Model<UserDocument>,
+    private readonly auditService: AuditService,
   ) {}
 
   async findAll() {
@@ -46,10 +50,18 @@ export class UsersService {
       };
   }
 
-  async UptateUserRole(id: string, role: string, currentUserId: string) {
+  async uptateUserRole(id: string, role: string, currentUserId: string) {
     if(id === currentUserId) {
       throw new ForbiddenException('You cannot change your own role');
     }
+
+    const existingUser = await this.userModel.findById(id).exec();
+    
+    if (!existingUser) {
+      throw new NotFoundException(`User not found`);
+    }
+     
+    const previousRole = existingUser.role;
 
     const user = await this.userModel.findByIdAndUpdate(
       id,
@@ -62,6 +74,16 @@ export class UsersService {
     if (!user) {
       throw new NotFoundException(`User not found`);
     }
+    
+    await this.auditService.log({
+      actorId: new Types.ObjectId(currentUserId),
+      action: 'USER_UPDATE_ROLE',
+      resourceType: 'USER',
+      resourceId: user._id,
+      before: { role: previousRole },
+      after: { role: user.role },
+    })
+
 
     return {
       id: user._id.toString(),

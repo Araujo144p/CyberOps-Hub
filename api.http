@@ -1,5 +1,4 @@
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE3NTM2Yjk4MjkxODk0YjVjM2M4YzciLCJlbWFpbCI6ImFkbWluQGN5YmVyb3BzLmxvY2FsIiwiaWF0IjoxNzk3MDk0NjczLCJleHAiOjE3OTcwOTgyNzN9.drzG8GdAQ5l1wrPtt3JBDLIK2jh6TAwRGhLIP5KYajA
-### Requisição GET
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE3NTMxYzk4MjkxODk0YjVjM2M4YzUiLCJlbWFpbCI6InN1cGVydmlzb3JAY3liZXJvcHMubG9jYWwiLCJpYXQiOjE3OTcxNjc4NjgsImV4cCI6MTc5NzE3MTQ2OH0.N3gMikJ4LKegwYjKetdjZJ43nnEUBzw4My3RPjkm3jc
 GET http://localhost:8080/incidents
 Authorization: Bearer {{token}}
 
@@ -86,5 +85,10 @@ Authorization: Bearer {{token}}
 Content-Type: application/json    
 
 {
-  "role": "asda"
+  "role": "ANALISTA"
 }
+
+
+### audit logs
+GET http://localhost:8080/audit-logs?page=1&limit=10
+Authorization: Bearer {{token}}
