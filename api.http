@@ -1,5 +1,4 @@
-@token = COLE_SEU_TOKEN_AQUI
-### Requisição GET
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE3NTMxYzk4MjkxODk0YjVjM2M4YzUiLCJlbWFpbCI6InN1cGVydmlzb3JAY3liZXJvcHMubG9jYWwiLCJpYXQiOjE3OTcxNjc4NjgsImV4cCI6MTc5NzE3MTQ2OH0.N3gMikJ4LKegwYjKetdjZJ43nnEUBzw4My3RPjkm3jc
 GET http://localhost:8080/incidents
 Authorization: Bearer {{token}}
 
@@ -25,13 +24,14 @@ POST http://localhost:8080/auth/register
 Content-Type: application/json
 
 {
-  "name": "Analista de Segurança",
-  "email": "analista.teste@example.com",
-  "password": "CyberOpsTeste123!"
+  "name": "Administrador de Segurança",
+  "email": "administrador.teste@example.com",
+  "password": "CyberOpsTeste123!", 
+  "role": "ADMINISTRADOR"
 }
 
 
-### Login
+### Login Analista
 POST http://localhost:8080/auth/login
 Content-Type: application/json
 
@@ -40,7 +40,55 @@ Content-Type: application/json
   "password": "CyberOpsTeste123!"
 }
 
+### Login Supervisor
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "email": "supervisor@cyberops.local",
+  "password": "SenhaTeste123!"
+}
+
+
+### Login Administrador
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@cyberops.local",
+  "password": "SenhaTeste123!"
+}
+
 
 ### Usuário autenticado
 GET http://localhost:8080/auth/me
+Authorization: Bearer {{token}}
+
+
+###  Teste de acesso para administrador
+GET http://localhost:8080/incidents/admin-test
+Authorization: Bearer {{token}}
+
+
+### Listar Usuários (adm)
+GET http://localhost:8080/users
+Authorization: Bearer {{token}} 
+
+### Listar Usuário por ID (adm)
+GET http://localhost:8080/users/6b17531c98291894b5c3c8c5
+Authorization: Bearer {{token}}
+
+
+### Atualizar Role de Usuário (adm)
+PATCH http://localhost:8080/users/6ad1692cccc4167b73bf287a/role
+Authorization: Bearer {{token}}
+Content-Type: application/json    
+
+{
+  "role": "ANALISTA"
+}
+
+
+### audit logs
+GET http://localhost:8080/audit-logs?page=1&limit=10
 Authorization: Bearer {{token}}
