@@ -1,4 +1,4 @@
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE3NTMxYzk4MjkxODk0YjVjM2M4YzUiLCJlbWFpbCI6InN1cGVydmlzb3JAY3liZXJvcHMubG9jYWwiLCJpYXQiOjE3OTcxNjc4NjgsImV4cCI6MTc5NzE3MTQ2OH0.N3gMikJ4LKegwYjKetdjZJ43nnEUBzw4My3RPjkm3jc
+@token = 
 GET http://localhost:8080/incidents
 Authorization: Bearer {{token}}
 
@@ -92,3 +92,38 @@ Content-Type: application/json
 ### audit logs
 GET http://localhost:8080/audit-logs?page=1&limit=10
 Authorization: Bearer {{token}}
+
+### Criar Asset
+POST http://localhost:8080/assets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "SWITCH Principal TESTE",
+  "description": "SWITCH dahora",
+  "type": "NETWORK_DEVICE",
+  "criticality": "CRITICAL",
+  "ipAddress": "192.168.1.11",
+  "hostname": "rot-prod-01",
+  "macAddress": "AA:BB:CC:DD:EE:FF",
+  "location": "Data Center São Paulo",
+  "department": "TI",
+  "criticality": "HIGH"
+}
+
+### Listar Assets
+GET http://localhost:8080/assets
+Authorization: Bearer {{token}}
+
+### Listar Asset por ID
+GET http://localhost:8080/assets/6b2326aee67e48ae7d53e5b9
+Authorization: Bearer {{token}}
+
+### Atualizar Asset
+PATCH http://localhost:8080/assets/6b2b1198e0c417c91ca5b1c9
+Authorization: Bearer {{token}} 
+Content-Type: application/json
+
+{
+  "criticality": "HIGH"
+}
