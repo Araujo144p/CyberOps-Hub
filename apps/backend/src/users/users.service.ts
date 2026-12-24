@@ -4,7 +4,6 @@ import { Model, Types } from 'mongoose';
 
 import { User, UserDocument } from '../auth/schemas/user.schema/user.schema';
 import { AuditService } from '../audit/audit.service';
-import { UserRole } from '../auth/enums/user-role.enum/user-role.enum';
 
 
 @Injectable()
@@ -50,7 +49,7 @@ export class UsersService {
       };
   }
 
-  async uptateUserRole(id: string, role: string, currentUserId: string) {
+  async update(id: string, role: string, currentUserId: string) {
     if(id === currentUserId) {
       throw new ForbiddenException('You cannot change your own role');
     }
