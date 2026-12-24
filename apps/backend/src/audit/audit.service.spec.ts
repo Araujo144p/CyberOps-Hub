@@ -1,3 +1,5 @@
+import { AuditLog } from './schemas/audit-log.schema';
+import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { AuditService } from './audit.service';
 
@@ -6,7 +8,13 @@ describe('AuditService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [AuditService],
+      providers: [
+        AuditService,
+        {
+          provide: getModelToken(AuditLog.name),
+          useValue: {}
+        }
+      ],
     }).compile();
 
     service = module.get<AuditService>(AuditService);
