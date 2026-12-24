@@ -8,7 +8,7 @@ import { PassportStrategy } from '@nestjs/passport';
 import { Model } from 'mongoose';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
-import { User, UserDocument } from '../../schemas/user.schema/user.schema';
+import { User } from '../../schemas/user.schema/user.schema';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
