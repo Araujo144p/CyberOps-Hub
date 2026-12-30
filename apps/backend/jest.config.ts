@@ -1,33 +1,13 @@
 import type { Config } from 'jest';
-import { pathsToModuleNameMapper } from 'ts-jest';
-import ts from 'typescript';
-
-const { config: tsconfig } = ts.readConfigFile(
-  './tsconfig.json',
-  ts.sys.readFile,
-);
-
-const paths = tsconfig?.compilerOptions?.paths ?? {};
+import { createDefaultEsmPreset } from 'ts-jest';
 
 const config: Config = {
-  preset: 'ts-jest',
+  ...createDefaultEsmPreset({
+    tsconfig: '<rootDir>/tsconfig.spec.json',
+  }),
   rootDir: '.',
   testRegex: '.*\\.spec\\.ts$',
   moduleFileExtensions: ['js', 'json', 'ts'],
-  transform: {
-    '^.+\\.ts$': [
-      'ts-jest',
-      {
-        tsconfig: {
-          module: 'Node16',
-          moduleResolution: 'Node16',
-        },
-      },
-    ],
-  },
-  moduleNameMapper: pathsToModuleNameMapper(paths, {
-    prefix: '<rootDir>/',
-  }),
   collectCoverageFrom: [
     'src/**/*.(t|j)s',
     'libs/**/*.(t|j)s',

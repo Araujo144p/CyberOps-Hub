@@ -32,6 +32,7 @@ export class User {
     required: true,
     enum: UserRole,
     default: UserRole.ANALISTA,
+    type: String,
   })
   role!: UserRole;
 

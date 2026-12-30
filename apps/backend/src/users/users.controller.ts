@@ -6,7 +6,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator/roles.decorator';
 import { UserRole } from '../auth/enums/user-role.enum/user-role.enum';
-import { Types, Model } from 'mongoose';
+import { Types } from 'mongoose';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 
 @Controller('users')
@@ -49,7 +49,7 @@ export class UsersController {
         throw new BadRequestException('Invalid user ID');
     }
 
-    return this.usersService.uptateUserRole(id, dto.role, request.user.userId);
+    return this.usersService.update(id, dto.role, request.user.userId);
     
   }
 }
