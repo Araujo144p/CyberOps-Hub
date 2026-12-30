@@ -99,10 +99,9 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "name": "SWITCH Principal TESTE",
-  "description": "SWITCH dahora",
+  "name": "ROUTER Principal TESTE 2",
+  "description": "ROUTER dahora",
   "type": "NETWORK_DEVICE",
-  "criticality": "CRITICAL",
   "ipAddress": "192.168.1.11",
   "hostname": "rot-prod-01",
   "macAddress": "AA:BB:CC:DD:EE:FF",
@@ -120,10 +119,12 @@ GET http://localhost:8080/assets/6b2326aee67e48ae7d53e5b9
 Authorization: Bearer {{token}}
 
 ### Atualizar Asset
-PATCH http://localhost:8080/assets/6b2b1198e0c417c91ca5b1c9
+PATCH http://localhost:8080/assets/6b2326aee67e48ae7d53e5b9
 Authorization: Bearer {{token}} 
 Content-Type: application/json
 
 {
-  "criticality": "HIGH"
+  "criticality": "MEDIUM",
+  "version": 0
 }
+

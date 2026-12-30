@@ -2,3 +2,7 @@
 .env.*
 !.env.example
 !api.http
+
+
+# MongoDB secrets
+/secrets/mongo-keyfile

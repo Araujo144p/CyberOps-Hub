@@ -7,7 +7,10 @@ import { AssetStatus } from '../enums/asset-status.enum';
 
 export type AssetDocument = HydratedDocument<Asset>;
 
-@Schema({ timestamps: true })
+@Schema({ 
+    timestamps: true,
+    optimisticConcurrency: true
+})
 export class Asset {
     @Prop({ required: true, trim: true})  
     name: string;
