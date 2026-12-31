@@ -8,6 +8,7 @@ import { Roles } from '../auth/decorators/roles.decorator/roles.decorator';
 import { UserRole } from '../auth/enums/user-role.enum/user-role.enum';
 import { Types } from 'mongoose';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto';
+import { Request } from 'express';
 
 @Controller('users')
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -49,7 +50,12 @@ export class UsersController {
         throw new BadRequestException('Invalid user ID');
     }
 
-    return this.usersService.update(id, dto.role, request.user.userId);
+    const metadata = {
+      ipAddress: request.ip,
+      userAgent: request.headers['user-agent']
+    }
+
+    return this.usersService.updateRole(id, dto, request.user.userId, metadata);
     
   }
 }

@@ -1,6 +1,4 @@
-@token = 
-GET http://localhost:8080/incidents
-Authorization: Bearer {{token}}
+@token =
 
 ### Requisição POST
 POST http://localhost:8080/incidents
@@ -24,10 +22,9 @@ POST http://localhost:8080/auth/register
 Content-Type: application/json
 
 {
-  "name": "Administrador de Segurança",
-  "email": "administrador.teste@example.com",
-  "password": "CyberOpsTeste123!", 
-  "role": "ADMINISTRADOR"
+  "name": "Caua GOmes",
+  "email": "teste.teste@example.com",
+  "password": "CyberOpsTeste123!"
 }
 
 
@@ -75,17 +72,18 @@ GET http://localhost:8080/users
 Authorization: Bearer {{token}} 
 
 ### Listar Usuário por ID (adm)
-GET http://localhost:8080/users/6b17531c98291894b5c3c8c5
+GET http://localhost:8080/users/6ad1692cccc4167b73bf287a
 Authorization: Bearer {{token}}
 
 
 ### Atualizar Role de Usuário (adm)
 PATCH http://localhost:8080/users/6ad1692cccc4167b73bf287a/role
 Authorization: Bearer {{token}}
-Content-Type: application/json    
+Content-Type: application/json
 
 {
-  "role": "ANALISTA"
+  "role": "ANALISTA",
+  "version": 5
 }
 
 
