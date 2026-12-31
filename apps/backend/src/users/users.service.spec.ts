@@ -1,9 +1,11 @@
+import { jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
-import { getModelToken } from '@nestjs/mongoose';
+import { getConnectionToken, getModelToken } from '@nestjs/mongoose';
 
 import { UsersService } from './users.service';
 import { User } from '../auth/schemas/user.schema/user.schema';
 import { AuditService } from '../audit/audit.service';
+import { startSession } from 'mongoose';
 
 describe('UsersService', () => {
   let service: UsersService;
@@ -15,6 +17,12 @@ describe('UsersService', () => {
         {
           provide: getModelToken(User.name),
           useValue: {},
+        },
+        {
+          provide: getConnectionToken(),
+          useValue: {
+            startSession: jest.fn(),
+          },
         },
         {
           provide: AuditService,

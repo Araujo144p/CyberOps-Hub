@@ -4,7 +4,10 @@ import { UserRole } from '../../enums/user-role.enum/user-role.enum';
 
 export type UserDocument = HydratedDocument<User>;
 
-@Schema({ timestamps: true })
+@Schema({ 
+  timestamps: true,
+  optimisticConcurrency: true,
+})
 export class User {
   @Prop({
     required: true,
