@@ -5,11 +5,9 @@ import {
   MaxLength,
 } from 'class-validator';
 
-import {
-  IncidentSeverity,
-  IncidentStatus,
-  IncidentType,
-} from '../../schemas/incident.schema';
+import { IncidentType } from '../../enums/incident-type.enum';
+import { IncidentSeverity } from '../../enums/incident-severity.enum';
+import { IncidentStatus } from '../../enums/incident-status.enum';
 
 export class CreateIncidentDto {
   @IsString()

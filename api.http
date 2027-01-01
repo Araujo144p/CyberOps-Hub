@@ -1,21 +1,25 @@
-@token =
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE3NTM2Yjk4MjkxODk0YjVjM2M4YzciLCJlbWFpbCI6ImFkbWluQGN5YmVyb3BzLmxvY2FsIiwiaWF0IjoxNzk4NzU2MzYzLCJleHAiOjE3OTg3NTk5NjN9.BJ8L6aL_ibOY4X7DR2oHMefDPtehrRhuh8Z1k53cGyI
 
-### Requisição POST
+### Criar Incident
 POST http://localhost:8080/incidents
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-  "title": "Suspicious Phishing Email Detected",
-  "description": "An employee received a suspicious email impersonating the company's IT department. The email contains a link to a fake login page designed to steal corporate credentials. The employee reported the email before clicking the link.",
-  "type": "Phishing",
-  "severity": "Medium",
-  "affectedAsset": "Employee Account - EMP-1042",
-  "source": "User Report",
-  "assignee": "Maria Oliveira",
+  "title": "Ransomware detected on corporate server",
+  "description": "The security monitoring system detected suspicious file encryption activity on a corporate server. Multiple files were modified unexpectedly, suggesting a possible ransomware infection. The security team must investigate the source and assess the impact.",
+  "type": "Ransomware",
+  "severity": "Critical",
+  "affectedAsset": "SRV-FILE-001",
+  "source": "Microsoft Defender",
+  "assignee": "security.analyst@company.com",
   "status": "Open"
 }
 
+### listar Incident
+GET http://localhost:8080/incidents
+Content-Type: application/json
+Authorization: Bearer {{token}}
 
 ### Cadastro de usuário
 POST http://localhost:8080/auth/register
