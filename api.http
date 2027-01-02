@@ -1,4 +1,4 @@
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE3NTM2Yjk4MjkxODk0YjVjM2M4YzciLCJlbWFpbCI6ImFkbWluQGN5YmVyb3BzLmxvY2FsIiwiaWF0IjoxNzk4NzU2MzYzLCJleHAiOjE3OTg3NTk5NjN9.BJ8L6aL_ibOY4X7DR2oHMefDPtehrRhuh8Z1k53cGyI
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE3NTM2Yjk4MjkxODk0YjVjM2M4YzciLCJlbWFpbCI6ImFkbWluQGN5YmVyb3BzLmxvY2FsIiwiaWF0IjoxNzk4ODUyNjgyLCJleHAiOjE3OTg4NTYyODJ9.UvaxldsOihGENFDL_cckVnRFYLdtJucTItf1A74QwGE
 
 ### Criar Incident
 POST http://localhost:8080/incidents
@@ -21,13 +21,28 @@ GET http://localhost:8080/incidents
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
+### Listar incident por ID
+GET http://localhost:8080/incidents/6b36c33feafb36d6de0908e5
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+### Atualizar Incident
+PATCH  http://localhost:8080/incidents/6b36c33feafb36d6de0908e5
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "Closed",
+  "version": 0
+}
+
 ### Cadastro de usuário
 POST http://localhost:8080/auth/register
 Content-Type: application/json
 
 {
-  "name": "Caua GOmes",
-  "email": "teste.teste@example.com",
+  "name": "Daniel GOmes",
+  "email": "daniel.teste@example.com",
   "password": "CyberOpsTeste123!"
 }
 

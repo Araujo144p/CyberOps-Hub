@@ -1,6 +1,7 @@
 import { BadRequestException, ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { InjectModel, InjectConnection } from '@nestjs/mongoose';
+import { Model, Types } from 'mongoose';
+import type { Connection } from 'mongoose';
 
 import * as bcrypt from 'bcrypt';
 
@@ -9,17 +10,25 @@ import { RegisterDto } from './dto/register.dto/register-user.dto';
 import { LoginDto } from './dto/login.dto/login.dto';
 import { JwtService } from '@nestjs/jwt';
 import { UserRole } from './enums/user-role.enum/user-role.enum';
+import { AuditRequestMetadata } from '../audit/interfaces/audit-request-metadata.interface';
+import { AuditService } from '../audit/audit.service';
 
 @Injectable()
 export class AuthService {
   constructor(
     @InjectModel(User.name)
     private readonly userModel: Model<UserDocument>,
+
+    @InjectConnection()
+    private readonly connection: Connection,
+
     private readonly jwtService: JwtService,
+
+    private readonly auditService: AuditService
   ) {}
 
     
-  async register(dto: RegisterDto) {
+  async register(dto: RegisterDto, userId: string, metadata: AuditRequestMetadata) {
     const name = dto.name.trim();
     const email = dto.email.trim().toLowerCase();
     const password = dto.password.trim();
@@ -27,22 +36,41 @@ export class AuthService {
     if(Buffer.byteLength(password, 'utf-8') > 72){
       throw new BadRequestException('Password must be less than or equal to 72 bytes');
     }
-    // O motivo da utilização do Buffer.byteLength em um if é para verificar o tamanho da senha em bytes, em vez de caracteres. Isso é importante porque algumas senhas podem conter caracteres que ocupam mais de um byte, como caracteres especiais ou emojis. O bcrypt, que é usado para hash de senhas, tem uma limitação de tamanho de entrada de 72 bytes. Portanto, ao usar Buffer.byteLength, garantimos que a senha não exceda esse limite, evitando erros durante o processo de hash. 
 
     const passwordHash = await bcrypt.hash(password, 12);
 
-    try {
-      const user = await this.userModel.create({
-        name,
-        email,
-        passwordHash,
-        role: UserRole.ANALISTA, // Definindo o papel padrão como ANALISTA
+    const session = await this.connection.startSession();
+
+    try{
+      const createdUser = await session.withTransaction(async () => {
+        const user = new this.userModel({ name, email, passwordHash, role: UserRole.ANALISTA })
+
+        await user.save({ session })
+
+        const userData = user.toObject()
+
+        const { passwordHash: _, ...safeUserData } = userData;
+
+        await this.auditService.log(
+          {
+            actorId: new Types.ObjectId(userId),
+            action: "USER_REGISTERED",
+            resourceType: "USER",
+            resourceId: user._id,
+            after: safeUserData as Record<string, unknown>,
+            ipAddress: metadata.ipAddress,
+            userAgent: metadata.userAgent,
+          },
+          session
+        )
+
+        return user
       })
 
       return { 
-        id: user._id, 
-        name: user.name, 
-        email: user.email
+        id: createdUser._id, 
+        name: createdUser.name,
+        email: createdUser.email
       };
     }
     catch (error: unknown) {
@@ -58,11 +86,14 @@ export class AuthService {
       }
       throw error;
     }
-    //esse catch e throw identifica e trata especificamente a duplicidade de e-mail, sem esconder outros erros inesperados.
+    finally{
+      await session.endSession();
+    }
   }
 
 
-  async login(dto: LoginDto) {
+  async login(dto: LoginDto, metadata: AuditRequestMetadata) {
+    
     const email = dto.email.trim().toLowerCase();
     const password = dto.password.trim();
 
@@ -73,19 +104,44 @@ export class AuthService {
     const user = await this.userModel.findOne({ email}).select('+passwordHash').exec();
 
     if(!user || !(await bcrypt.compare(password, user.passwordHash))){
+      await this.auditService.log(
+        {
+          actorId: null,
+          action: "USER_LOGIN_FAILED",
+          resourceType: "USER",
+          resourceId: null,
+          targetIdentifier: email,
+          ipAddress: metadata.ipAddress,
+          userAgent: metadata.userAgent,
+        }
+      )
+      
       throw new UnauthorizedException('Invalid credentials');
     }
 
-    const acessToken = await this.jwtService.signAsync({ sub: user._id.toString(), email: user.email });
+    await this.auditService.log({
+      actorId: user._id,
+      action: 'USER_LOGIN',
+      resourceType: 'USER',
+      resourceId: user._id,
+      ipAddress: metadata.ipAddress,
+      userAgent: metadata.userAgent,
+    });
+
+    const accessToken = await this.jwtService.signAsync({ 
+        sub: user._id.toString(), 
+        email: user.email 
+      });
 
     return { 
-      acess_token: acessToken,
+      access_token: accessToken,
       token_type: 'Bearer',
       expires_in: 3600,
       user: {
         id: user._id,
         name: user.name,
-        email: user.email
+        email: user.email,
+        role: user.role
       }
     };
   }

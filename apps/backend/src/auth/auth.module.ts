@@ -9,11 +9,13 @@ import { PassportModule } from '@nestjs/passport';
 import { JwtAuthGuard } from './guards/jwt-auth.guard/jwt-auth.guard';
 import { RolesGuard } from './guards/roles.guard/roles.guard';
 import { JwtStrategy } from './strategies/jwt.strategy/jwt.strategy';
+import { AuditModule } from '../audit/audit.module';
 
 @Module({
   imports: [
     ConfigModule,
     PassportModule,
+    AuditModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
