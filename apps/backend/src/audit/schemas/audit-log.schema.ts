@@ -5,8 +5,8 @@ export type AuditLogDocument = HydratedDocument<AuditLog>;
 
 @Schema({ timestamps: { createdAt: true, updatedAt: false } })
 export class AuditLog {
-  @Prop({ type: Types.ObjectId, required: true })
-  actorId: Types.ObjectId;
+  @Prop({ type: Types.ObjectId, default: null})
+  actorId: Types.ObjectId | null;
 
   @Prop({ required: true })
   action: string;
@@ -14,8 +14,11 @@ export class AuditLog {
   @Prop({ required: true })
   resourceType: string;
 
-  @Prop({ type: Types.ObjectId, required: true })
-  resourceId: Types.ObjectId;
+  @Prop({ type: Types.ObjectId, default: null })
+  resourceId: Types.ObjectId | null;
+
+  @Prop()
+  targetIdentifier?: string;
 
   @Prop({ type: Object, default: null })
   before: Record<string, unknown> | null;
